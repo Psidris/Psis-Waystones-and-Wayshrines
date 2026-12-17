@@ -21,6 +21,7 @@
       "count": 1,
       "id": "wsaws:rift_core_block"
     },
+    "show_toast": false,
     "title": {
       "translate": "advancements.wsaws.craft_rift_core.title"
     }

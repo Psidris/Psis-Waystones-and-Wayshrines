@@ -21,6 +21,7 @@
       "count": 1,
       "id": "minecraft:nether_star"
     },
+    "show_toast": false,
     "title": {
       "translate": "advancements.wsaws.acquire_nether_star.title"
     }

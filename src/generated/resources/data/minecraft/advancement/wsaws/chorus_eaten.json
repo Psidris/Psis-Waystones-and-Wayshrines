@@ -19,6 +19,7 @@
       "count": 1,
       "id": "minecraft:chorus_fruit"
     },
+    "show_toast": false,
     "title": {
       "translate": "advancements.wsaws.chorus_eaten.title"
     }

@@ -13,7 +13,6 @@
     }
   },
   "display": {
-    "announce_to_chat": false,
     "description": {
       "translate": "advancements.wsaws.how_curious_ender_pearl.desc"
     },
@@ -22,6 +21,7 @@
       "count": 1,
       "id": "minecraft:ender_pearl"
     },
+    "show_toast": false,
     "title": {
       "translate": "advancements.wsaws.how_curious_ender_pearl.title"
     }

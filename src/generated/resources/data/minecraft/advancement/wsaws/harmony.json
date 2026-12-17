@@ -21,6 +21,7 @@
       "count": 1,
       "id": "wsaws:resonance_crystal_shard"
     },
+    "show_toast": false,
     "title": {
       "translate": "advancements.wsaws.harmony.title"
     }

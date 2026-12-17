@@ -56,7 +56,7 @@ public class ModAdvancementsSubProvider implements AdvancementSubProvider {
 				.parent(root)
 				.display(Items.ENDER_PEARL.asItem(), Component.translatable("advancements.wsaws.how_curious_ender_pearl.title"),
 						Component.translatable("advancements.wsaws.how_curious_ender_pearl.desc"), (ResourceLocation) null,
-						AdvancementType.TASK, true, false, true)
+						AdvancementType.TASK, false, true, true)
 				.addCriterion("found_enderpearl", InventoryChangeTrigger.TriggerInstance.hasItems(Items.ENDER_PEARL))
 				.save(advancements, "wsaws/how_curious_ender_pearl");
 
@@ -64,7 +64,7 @@ public class ModAdvancementsSubProvider implements AdvancementSubProvider {
 				.parent(root)
 				.display(Items.AMETHYST_SHARD, Component.translatable("advancements.wsaws.how_curious_amethyst.title"),
 						Component.translatable("advancements.wsaws.how_curious_amethyst.desc"), (ResourceLocation) null,
-						AdvancementType.TASK, true, false, true)
+						AdvancementType.TASK, false, true, true)
 				.addCriterion("found_amethyst", InventoryChangeTrigger.TriggerInstance.hasItems(Items.AMETHYST_SHARD))
 				.save(advancements, "wsaws/how_curious_amethyst");
 
@@ -72,7 +72,7 @@ public class ModAdvancementsSubProvider implements AdvancementSubProvider {
 				.parent(root)
 				.display(Items.ECHO_SHARD.asItem(), Component.translatable("advancements.wsaws.how_curious_echo_shard.title"),
 						Component.translatable("advancements.wsaws.how_curious_echo_shard.desc"), (ResourceLocation) null,
-						AdvancementType.TASK, true, false, true)
+						AdvancementType.TASK, false, true, true)
 				.addCriterion("found_echo_shard", InventoryChangeTrigger.TriggerInstance.hasItems(Items.ECHO_SHARD))
 				.save(advancements, "wsaws/how_curious_echo_shard");
 
@@ -82,7 +82,7 @@ public class ModAdvancementsSubProvider implements AdvancementSubProvider {
 				Component.translatable("advancements.wsaws.dissonance.title"),
 				Component.translatable("advancements.wsaws.dissonance.desc"),
 				(ResourceLocation) null,
-				AdvancementType.TASK, true, false, true)
+				AdvancementType.TASK, false, true, true)
 				.addCriterion("dissonance", InventoryChangeTrigger.TriggerInstance.hasItems(Items.AMETHYST_SHARD, Items.ECHO_SHARD))
 				.save(advancements, "wsaws/dissonance");
 
@@ -92,7 +92,7 @@ public class ModAdvancementsSubProvider implements AdvancementSubProvider {
 				Component.translatable("advancements.wsaws.harmony.title"),
 				Component.translatable("advancements.wsaws.harmony.desc"),
 				(ResourceLocation) null,
-				AdvancementType.TASK, true, true, true)
+				AdvancementType.TASK, false, true, true)
 				.addCriterion("acquire_resonance_shard", InventoryChangeTrigger.TriggerInstance.hasItems(ItemInit.RESONANCE_SHARD.get()))
 				.save(advancements, "wsaws/harmony");
 
@@ -100,7 +100,7 @@ public class ModAdvancementsSubProvider implements AdvancementSubProvider {
 				.parent(how_curious_ender_pearl)
 				.display(ItemInit.CRYSTAL_SHELL.get().asItem(), Component.translatable("advancements.wsaws.craft_crystal_shell.title"),
 						Component.translatable("advancements.wsaws.craft_crystal_shell.desc"), (ResourceLocation) null,
-						AdvancementType.TASK, true, false, true)
+						AdvancementType.TASK, false, true, true)
 				.addCriterion("craft_crystal_shell", InventoryChangeTrigger.TriggerInstance.hasItems(ItemInit.CRYSTAL_SHELL.get()))
 				.save(advancements, "wsaws/craft_crystal_shell");
 
@@ -108,7 +108,7 @@ public class ModAdvancementsSubProvider implements AdvancementSubProvider {
 				.parent(craft_crystal_shell)
 				.display(Items.NETHER_STAR.asItem(), Component.translatable("advancements.wsaws.acquire_nether_star.title"),
 						Component.translatable("advancements.wsaws.acquire_nether_star.desc"), (ResourceLocation) null,
-						AdvancementType.TASK, true, true, true)
+						AdvancementType.TASK, false, true, true)
 				.addCriterion("acquire_nether_star", InventoryChangeTrigger.TriggerInstance.hasItems(Items.NETHER_STAR))
 				.save(advancements, "wsaws/acquire_nether_star");
 
@@ -116,7 +116,7 @@ public class ModAdvancementsSubProvider implements AdvancementSubProvider {
 				.parent(acquire_nether_star)
 				.display(ItemInit.EVERLASTING_ENDER_PEARL.get().asItem(), Component.translatable("advancements.wsaws.craft_perfect_pearl.title"),
 						Component.translatable("advancements.wsaws.craft_perfect_pearl.desc"), (ResourceLocation) null,
-						AdvancementType.TASK, true, true, true)
+						AdvancementType.TASK, false, true, true)
 				.addCriterion("craft_perfect_pearl", InventoryChangeTrigger.TriggerInstance.hasItems(ItemInit.EVERLASTING_ENDER_PEARL.get()))
 				.save(advancements, "wsaws/craft_perfect_pearl");
 
@@ -124,7 +124,7 @@ public class ModAdvancementsSubProvider implements AdvancementSubProvider {
 				.parent(harmony)
 				.display(Blocks.CRYING_OBSIDIAN.asItem(), Component.translatable("advancements.wsaws.how_curious_crying_obi.title"),
 						Component.translatable("advancements.wsaws.how_curious_crying_obi.desc"), (ResourceLocation) null,
-						AdvancementType.TASK, true, false, true)
+						AdvancementType.TASK, false, false, true)
 				.requirements(AdvancementRequirements.Strategy.AND)
 				.addCriterion("traveled_dimensions", ChangeDimensionTrigger.TriggerInstance.changedDimensionTo(Level.NETHER))
 				.addCriterion("found_crying_obi", InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.CRYING_OBSIDIAN))
@@ -137,7 +137,7 @@ public class ModAdvancementsSubProvider implements AdvancementSubProvider {
 						Component.translatable("advancements.wsaws.chorus_eaten.desc"),
 						(ResourceLocation) null,
 						AdvancementType.TASK,
-						true,
+						false,
 						true,
 						true)
 				.addCriterion("chorus_eaten", ConsumeItemTrigger.TriggerInstance.usedItem(Items.CHORUS_FRUIT))
@@ -147,7 +147,7 @@ public class ModAdvancementsSubProvider implements AdvancementSubProvider {
 				.parent(how_curious_chorus_eaten)
 				.display(BlockInit.RIFT_CORE_BLOCK.get().asItem(), Component.translatable("advancements.wsaws.craft_rift_core.title"),
 						Component.translatable("advancements.wsaws.craft_rift_core.desc"), (ResourceLocation) null,
-						AdvancementType.TASK, true, true, true)
+						AdvancementType.TASK, false, true, true)
 				.addCriterion("craft_rift_core", InventoryChangeTrigger.TriggerInstance.hasItems(BlockInit.RIFT_CORE_BLOCK.get()))
 				.save(advancements, "wsaws/craft_rift_core");
 

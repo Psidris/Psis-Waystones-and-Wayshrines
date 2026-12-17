@@ -16,7 +16,6 @@
     }
   },
   "display": {
-    "announce_to_chat": false,
     "description": {
       "translate": "advancements.wsaws.dissonance.desc"
     },
@@ -25,6 +24,7 @@
       "count": 1,
       "id": "minecraft:sculk_catalyst"
     },
+    "show_toast": false,
     "title": {
       "translate": "advancements.wsaws.dissonance.title"
     }

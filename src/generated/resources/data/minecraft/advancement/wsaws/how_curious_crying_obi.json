@@ -28,6 +28,7 @@
       "count": 1,
       "id": "minecraft:crying_obsidian"
     },
+    "show_toast": false,
     "title": {
       "translate": "advancements.wsaws.how_curious_crying_obi.title"
     }
