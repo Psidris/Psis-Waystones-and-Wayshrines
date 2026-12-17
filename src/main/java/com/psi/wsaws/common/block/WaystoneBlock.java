@@ -3,6 +3,7 @@ package com.psi.wsaws.common.block;
 import com.mojang.serialization.MapCodec;
 import com.psi.wsaws.WSaWS;
 import com.psi.wsaws.common.block.blockentity.BlockEntityInit;
+import com.psi.wsaws.common.block.blockentity.WayshrineBlockEntity;
 import com.psi.wsaws.common.block.blockentity.WaystoneBlockEntity;
 import com.psi.wsaws.common.block.blockentity.WaystoneBlockTopEntity;
 import com.psi.wsaws.common.item.ItemInit;
@@ -158,18 +159,44 @@ public class WaystoneBlock extends BaseEntityBlock implements SimpleWaterloggedB
 	@Override
 	public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
 		DoubleBlockHalf doubleblockhalf = state.getValue(HALF);
+
+		// determine this waystone entity
+		if((doubleblockhalf == DoubleBlockHalf.LOWER ? level.getBlockEntity(pos) : level.getBlockEntity(pos.relative(Direction.DOWN))) instanceof WaystoneBlockEntity waystoneBottom) {
+			BlockPos linkedPos = waystoneBottom.getLinkedPos();
+
+			// if waystone has linked pair
+			if(linkedPos != null && level.getBlockEntity(linkedPos) instanceof WaystoneBlockEntity waystone) {
+				// modify the stored blockstates redstone and light source data
+				waystone.setStates(waystone.getBottomState()
+								.trySetValue(BlockStateProperties.POWERED, state.getValue(POWERED))
+								.trySetValue(BlockStateProperties.LIT, !state.getValue(POWERED))
+						, waystone.getCoreState()
+				);
+
+				level.scheduleTick(linkedPos, this, 4);
+
+				// determine waystone top entity
+				if(level.getBlockEntity(linkedPos.above()) instanceof WaystoneBlockTopEntity waystoneTop) {
+					// modify the stored blockstates redstone and light source data
+					waystoneTop.setStates(waystoneTop.getTopState()
+							.trySetValue(BlockStateProperties.POWERED, state.getValue(POWERED))
+							.trySetValue(BlockStateProperties.LIT, !state.getValue(POWERED))
+					);
+
+					level.scheduleTick(linkedPos.above(), this, 4);
+				}
+			}
+		}
+
+		if(level.getBlockEntity(pos) instanceof WaystoneBlockEntity waystone) {
+			state.trySetValue(LEVEL, waystone.getBottomState().getLightEmission(level, pos));
+		} else if(level.getBlockEntity(pos) instanceof WaystoneBlockTopEntity waystone) {
+			state.trySetValue(LEVEL, waystone.getTopState().getLightEmission(level, pos));
+		}
+
 		//WSaWS.LOGGER.debug("updating state for {}", state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF));
 		if (state.getValue(WATERLOGGED)) {
 			level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-		}
-		if(level.getBlockEntity(pos) instanceof WaystoneBlockEntity waystone){
-			int emission = Math.max(0, waystone.getBottomState().getLightEmission(level, pos));
-			//WSaWS.LOGGER.info("{} has block {} with emission level of {}", waystone, waystone.getBottomState(), emission);
-			state.setValue(LEVEL, emission);
-		} else if (level.getBlockEntity(pos) instanceof WaystoneBlockTopEntity waystone) {
-			int emission = Math.max(0, waystone.getTopState().getLightEmission(level, pos));
-			//WSaWS.LOGGER.info("{} has block {} with emission level of {}", waystone, waystone.getTopState(), emission);
-			state.setValue(LEVEL, emission);
 		}
 		if(direction.getAxis().isVertical()) {
 			if(neighborState.getBlock() instanceof WaystoneBlock && neighborState.getValue(HALF) != doubleblockhalf){
@@ -254,12 +281,11 @@ public class WaystoneBlock extends BaseEntityBlock implements SimpleWaterloggedB
 
 	@Override
 	public void neighborChanged(BlockState state, Level level, BlockPos thispos, Block block, BlockPos otherpos, boolean bool) {
-		if(!level.isClientSide()){
-			boolean flag = level.hasNeighborSignal(thispos)
-					|| level.hasNeighborSignal(thispos.relative(state.getValue(HALF) == DoubleBlockHalf.LOWER ? Direction.UP : Direction.DOWN));
-			if (!this.defaultBlockState().is(block) && flag != state.getValue(POWERED)) {
-				level.setBlock(thispos, state.setValue(POWERED, flag), 2);
-			}
+		boolean flag = level.hasNeighborSignal(thispos)
+				|| level.hasNeighborSignal(thispos.relative(state.getValue(HALF) == DoubleBlockHalf.LOWER ? Direction.UP : Direction.DOWN));
+		//WSaWS.LOGGER.debug("waystone of {} should be {}", state.getValue(HALF), flag);
+		if (flag != state.getValue(POWERED)) {
+			level.setBlockAndUpdate(thispos, state.setValue(POWERED, flag));
 		}
 	}
 
@@ -301,10 +327,14 @@ public class WaystoneBlock extends BaseEntityBlock implements SimpleWaterloggedB
 						//check if the waystone target is allowed to change
 						if(waystone.validateLink() != WaystoneValidationResult.LINK_VALID) {
 							if(item.has(DataComponentTypeInit.WAYSTONE_LINKED_POS)) {
-								//load stored position to waystone
-								waystone.trySetTarget(BlockPos.of(item.get(DataComponentTypeInit.WAYSTONE_LINKED_POS).pos()));
-								item.remove(DataComponentTypeInit.WAYSTONE_LINKED_POS);
-								//WSaWS.LOGGER.debug("Position " + pos.asLong() + " removed from the claw");
+								// check if linked position is valid
+								BlockPos linkedPos = BlockPos.of(item.get(DataComponentTypeInit.WAYSTONE_LINKED_POS).pos());
+								if(level.getBlockState(linkedPos).is(this)){
+									//load stored position to waystone
+									waystone.trySetTarget(linkedPos);
+									item.remove(DataComponentTypeInit.WAYSTONE_LINKED_POS);
+									//WSaWS.LOGGER.debug("Position " + pos.asLong() + " removed from the claw");
+								}
 							} else {
 								//clear the waystones target
 								waystone.clearTarget();

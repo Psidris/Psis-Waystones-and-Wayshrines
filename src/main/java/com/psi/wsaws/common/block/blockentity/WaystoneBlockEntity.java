@@ -154,7 +154,11 @@ public class WaystoneBlockEntity extends BlockEntity {
 				//check if target waystone link matches current waystone
 				if (targetentity.getLinkedPos() != null && targetentity.getLinkedPos().compareTo(this.getBlockPos()) == 0) {
 					//WSaWS.LOGGER.debug("Link Validated.");
-					
+					if(this.getBlockState().getValue(BlockStateProperties.POWERED) && !targetentity.getBlockState().getValue(BlockStateProperties.POWERED)) {
+						//release chunk
+						ChunkHandler.releaseChunkTicket((ServerLevel) level, linked_pos);
+						return WaystoneValidationResult.LINK_VALID;
+					}
 					if(targetentity.getBlockState().getValue(BlockStateProperties.POWERED)) {
 						//release chunk
 						ChunkHandler.releaseChunkTicket((ServerLevel) level, linked_pos);
