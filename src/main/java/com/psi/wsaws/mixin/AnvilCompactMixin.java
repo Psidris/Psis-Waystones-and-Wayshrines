@@ -38,35 +38,40 @@ public class AnvilCompactMixin {
         if (level.isClientSide() || !(level instanceof ServerLevel serverLevel)) return;
         //WSaWS.LOGGER.debug("anvil crush event");
         
-        if (level.getBlockState(pos.below(2)).is(BlockInit.RIFT_CORE_BLOCK.get())) {
-            //WSaWS.LOGGER.debug("{} spotted", coreState);
+        if (level.getBlockState(pos.below(2)).is(BlockInit.RIFT_CORE_BLOCK.get())) { // check for waystone core
+			// collect construction data
 			BlockPos corePos = pos.below(2);
 			BlockState coreState = level.getBlockState(corePos);
             BlockState bottomState = level.getBlockState(corePos.below());
             BlockState aboveState = level.getBlockState(corePos.above());
             
-			if (isBlockValid(bottomState, serverLevel, corePos.below()) && isBlockValid(aboveState, serverLevel, corePos.above())) {
-				level.destroyBlock(pos, true);
+			if (isBlockValid(bottomState, serverLevel, corePos.below()) && isBlockValid(aboveState, serverLevel, corePos.above())) { // validate construction data
+				level.destroyBlock(pos, true); // drop anvil
 				ci.cancel(); // skip vanilla's own onBrokenAfterFall (sound/particle handling)
 
+				// clear construction components
 				level.destroyBlock(corePos, false);
 				level.destroyBlock(corePos.above(), false);
 				level.destroyBlock(corePos.below(), false);
+
+				// define lower blockstate
 				BlockState blockstate = BlockInit.WAYSTONE_BLOCK.get().defaultBlockState()
 						.setValue(BlockStateProperties.HORIZONTAL_FACING, coreState.getValue(BlockStateProperties.HORIZONTAL_FACING))
 						.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER)
 						.setValue(BlockStateProperties.POWERED, level.hasNeighborSignal(corePos.below()))
-						.setValue(WaystoneBlock.LEVEL, Math.max(5, bottomState.getLightEmission(level, corePos.above())));
+						.setValue(WaystoneBlock.LEVEL, Math.max(5, bottomState.getLightEmission(level, corePos.below())));
+				// set lower block
+				level.setBlock(corePos.below(), blockstate, 1);
 
-				level.setBlock(corePos.below(), blockstate, 3);
-				
+				// define upper blockstate as derivative of lower
 				blockstate = blockstate
 						.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER)
 						.setValue(BlockStateProperties.POWERED, level.hasNeighborSignal(corePos))
 						.setValue(WaystoneBlock.LEVEL, Math.max(5, aboveState.getLightEmission(level, corePos.above())));
-				
-				level.setBlock(corePos, blockstate, 3);
+				// set upper block
+				level.setBlock(corePos, blockstate, 1);
 
+				// set block entity data
 				if (level.getBlockEntity(corePos) instanceof WaystoneBlockTopEntity topEnt) {
 					topEnt.setStates(aboveState);
 				}
@@ -82,7 +87,7 @@ public class AnvilCompactMixin {
 
 		return !state.hasBlockEntity()
 				&& state.isCollisionShapeFullBlock(level, pos)
-				&& !(state.is(BlockTags.IMPERMEABLE) || state.is(BlockTags.LEAVES))
+				&& !(state.is(BlockTags.IMPERMEABLE) || state.is(BlockTags.LEAVES) || state.is(BlockTags.WITHER_IMMUNE))
 				;
 	}
 }
