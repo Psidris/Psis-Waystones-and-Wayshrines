@@ -52,10 +52,5 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 		//vibration resonators
 		this.tag(BlockTags.VIBRATION_RESONATORS).add(
 				BlockInit.RESONANCE_CRYSTAL_BLOCK.get());
-
-		this.tag(BlockTags.SCULK_REPLACEABLE).add(
-				Blocks.AMETHYST_BLOCK,
-				Blocks.BUDDING_AMETHYST
-		);
 	}
 }
