@@ -2,8 +2,10 @@ package com.psi.wsaws.common.block;
 
 import com.mojang.serialization.MapCodec;
 
+import com.psi.wsaws.WSaWS;
 import com.psi.wsaws.common.block.blockentity.BlockEntityInit;
 import com.psi.wsaws.common.block.blockentity.WayshrineBlockEntity;
+import com.psi.wsaws.common.util.WayshrineNetworkData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -37,5 +39,12 @@ public class WayshrineBlock extends BaseEntityBlock {
 	@Override
 	public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
 		return new WayshrineBlockEntity(pos, state);
+	}
+
+	@Override
+	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+		if(level.getBlockEntity(pos) instanceof WayshrineBlockEntity be && level instanceof ServerLevel serverlevel) {
+			WayshrineNetworkData.get(serverlevel).unregister(be.getNetworkID());
+		}
 	}
 }
